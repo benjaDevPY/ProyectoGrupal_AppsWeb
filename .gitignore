@@ -1,0 +1,14 @@
+# Guía personal del dueño del repositorio (no se sube)
+GUIA_PERSONAL.md
+
+# Sistema / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+node_modules/
+
+# Entregables comprimidos
+*.zip
+*.rar
