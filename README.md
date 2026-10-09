@@ -13,7 +13,7 @@ Sitio web estático (HTML + imágenes). No requiere instalar nada más que Git.
 └── imagenes/
 ```
 
-Para verlo: abre `index.html` en el navegador (o usa la extensión *Live Server* de VS Code).
+Para verlo: abre `index.html` en el navegador (o usa la extensión _Live Server_ de VS Code).
 
 ## 1. Configuración inicial (solo una vez)
 
@@ -27,8 +27,8 @@ Para verlo: abre `index.html` en el navegador (o usa la extensión *Live Server*
 4. Clona el proyecto **fuera de OneDrive** (ej. `C:\dev`), porque OneDrive puede corromper `.git`:
    ```bash
    cd C:\dev
-   git clone https://github.com/USUARIO/REPOSITORIO.git
-   cd REPOSITORIO
+   git clone https://github.com/benjaDevPY/ProyectoGrupal_AppsWeb.git
+   cd ProyectoGrupal_AppsWeb
    ```
    Al clonar, Git pedirá iniciar sesión en GitHub (se abre el navegador). Si te pide contraseña, usa un [Personal Access Token](https://github.com/settings/tokens).
 
@@ -61,18 +61,18 @@ git push -u origin nombre-rama   # primera vez
 git push                         # las siguientes
 ```
 
-Cuando termines una parte, **avisa al encargado** para que la integre en `main` (o abre un *Pull Request* en GitHub: botón **Compare & pull request**).
+Cuando termines una parte, **avisa al encargado** para que la integre en `main` (o abre un _Pull Request_ en GitHub: botón **Compare & pull request**).
 
 ## 3. Comandos útiles
 
-| Acción | Comando |
-|---|---|
-| Ver estado | `git status` |
-| Ver historial | `git log --oneline` |
-| Ver ramas | `git branch -a` |
-| Descartar cambios de un archivo sin commit | `git restore archivo.html` |
-| Quitar un archivo del `add` | `git restore --staged archivo.html` |
-| Bajar ramas nuevas de otros | `git fetch` |
+| Acción                                     | Comando                             |
+| ------------------------------------------ | ----------------------------------- |
+| Ver estado                                 | `git status`                        |
+| Ver historial                              | `git log --oneline`                 |
+| Ver ramas                                  | `git branch -a`                     |
+| Descartar cambios de un archivo sin commit | `git restore archivo.html`          |
+| Quitar un archivo del `add`                | `git restore --staged archivo.html` |
+| Bajar ramas nuevas de otros                | `git fetch`                         |
 
 ## 4. Problemas frecuentes
 
