@@ -53,6 +53,116 @@
                 También puede consultar información sobre servicios en...
             </p>-->
       </section>
+
+      <section>
+        <h2>Solicitar un servicio</h2>
+        <p>
+          Complete sus datos para coordinar una visita. Los campos marcados
+          como obligatorios deben ser válidos para enviar la solicitud.
+        </p>
+
+        <form action="#" method="post">
+          <p>
+            <label for="nombre">Nombre y apellido:</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              autocomplete="name"
+              minlength="3"
+              maxlength="80"
+              placeholder="Ej.: María Pérez"
+              required
+            />
+          </p>
+
+          <p>
+            <label for="correo">Correo electrónico:</label>
+            <input
+              type="email"
+              id="correo"
+              name="correo"
+              autocomplete="email"
+              maxlength="120"
+              placeholder="nombre@ejemplo.com"
+              required
+            />
+          </p>
+
+          <p>
+            <label for="telefono">Teléfono:</label>
+            <input
+              type="tel"
+              id="telefono"
+              name="telefono"
+              autocomplete="tel"
+              minlength="8"
+              maxlength="20"
+              placeholder="0981 000 000"
+              required
+            />
+          </p>
+
+          <p>
+            <label for="direccion">Dirección del servicio:</label>
+            <input
+              type="text"
+              id="direccion"
+              name="direccion"
+              autocomplete="street-address"
+              minlength="5"
+              maxlength="120"
+              placeholder="Calle, número y ciudad"
+              required
+            />
+          </p>
+
+          <p>
+            <label for="servicio">Servicio solicitado:</label>
+            <select id="servicio" name="servicio" required>
+              <option value="">Seleccione un servicio</option>
+              <option value="limpieza">Limpieza del hogar</option>
+              <option value="jardineria">Jardinería</option>
+              <option value="reparaciones">Pequeñas reparaciones</option>
+              <option value="otro">Otro</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="ambientes">Cantidad de ambientes o áreas:</label>
+            <input
+              type="number"
+              id="ambientes"
+              name="ambientes"
+              min="1"
+              max="30"
+              required
+            />
+          </p>
+
+          <p>
+            <label for="fecha">Fecha preferida:</label>
+            <input type="date" id="fecha" name="fecha" required />
+          </p>
+
+          <p>
+            <label for="detalles">Detalles de la solicitud (opcional):</label>
+            <textarea
+              id="detalles"
+              name="detalles"
+              rows="4"
+              cols="40"
+              maxlength="500"
+              placeholder="Describa brevemente el trabajo que necesita."
+            ></textarea>
+          </p>
+
+          <p>
+            <button type="submit">Enviar solicitud</button>
+            <button type="reset">Limpiar formulario</button>
+          </p>
+        </form>
+      </section>
     </main>
 
     <footer>
