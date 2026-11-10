@@ -4,9 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SIH - Servicios</title>
+    <link rel="stylesheet" href="estilos.css" />
   </head>
   <body>
-    <header>
+    <header class="hero">
       <h1>Servicios Integrales Horizonte</h1>
       <p>Servicios disponibles para el cuidado del hogar.</p>
     </header>
@@ -17,12 +18,13 @@
         <li><a href="nosotros.html">Nosotros</a></li>
         <li><a href="servicios.html">Servicios</a></li>
         <li><a href="tarifas.html">Tarifas</a></li>
+        <li><a href="gestion.html">Agenda y zonas</a></li>
         <li><a href="contacto.html">Contacto</a></li>
       </ul>
     </nav>
 
     <main>
-      <section>
+      <section class="panel">
         <h2>Nuestros servicios</h2>
 
         <img src="imagenes/limpieza-hogar.jpg" alt="Limpieza del hogar" />
@@ -34,7 +36,7 @@
         </ul>
       </section>
 
-      <section>
+      <section class="panel">
         <h2>Cómo solicitar un servicio</h2>
 
         <ol>
@@ -55,7 +57,31 @@
         </p>
       </section>
 
-      <aside>
+      <section class="panel">
+        <h2>Catálogo de tareas</h2>
+        <div class="tabla-contenedor">
+          <table>
+            <caption>Servicios, alcance y duración orientativa</caption>
+            <thead>
+              <tr>
+                <th scope="col">Servicio</th>
+                <th scope="col">Alcance</th>
+                <th scope="col">Duración estimada</th>
+                <th scope="col">Preparación del cliente</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Limpieza general</th><td>Habitaciones, cocina y baño.</td><td>3 a 4 horas</td><td>Indicar prioridades.</td></tr>
+              <tr><th scope="row">Limpieza profunda</th><td>Limpieza detallada de superficies y vidrios.</td><td>6 a 8 horas</td><td>Despejar las áreas de trabajo.</td></tr>
+              <tr><th scope="row">Corte de césped</th><td>Corte, bordes y retiro de residuos verdes.</td><td>2 a 3 horas</td><td>Indicar acceso al jardín.</td></tr>
+              <tr><th scope="row">Poda y canteros</th><td>Poda correctiva y mantenimiento de canteros.</td><td>4 a 5 horas</td><td>Se coordina un relevamiento.</td></tr>
+              <tr><th scope="row">Reparación menor</th><td>Ajustes domésticos sencillos y grifería.</td><td>1 a 3 horas</td><td>Describir el problema.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="panel">
         <h2>Recomendación</h2>
         <p>
           Al comunicarse, describa claramente la tarea que necesita para que

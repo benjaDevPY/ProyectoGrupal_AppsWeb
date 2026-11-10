@@ -4,9 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SIH - Contacto</title>
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
-    <header>
+    <header class="hero">
       <h1>Servicios Integrales Horizonte</h1>
       <p>Comuníquese con nuestro equipo.</p>
     </header>
@@ -17,12 +19,13 @@
         <li><a href="nosotros.html">Nosotros</a></li>
         <li><a href="servicios.html">Servicios</a></li>
         <li><a href="tarifas.html">Tarifas</a></li>
+        <li><a href="gestion.html">Agenda y zonas</a></li>
         <li><a href="contacto.html">Contacto</a></li>
       </ul>
     </nav>
 
     <main>
-      <section>
+      <section class="panel">
         <h2>Datos de contacto</h2>
 
         <p>
@@ -40,7 +43,7 @@
         <p><strong>Ubicación:</strong> Villa Elisa, Paraguay.</p>
       </section>
 
-      <section>
+      <section class="panel">
         <h2>Horario de atención</h2>
 
         <ul>
@@ -48,20 +51,16 @@
           <li>Sábados: 08:00 a 12:00.</li>
           <li>Domingos: cerrado.</li>
         </ul>
-
-        <!--<p>
-                También puede consultar información sobre servicios en...
-            </p>-->
       </section>
 
-      <section>
+      <section class="panel">
         <h2>Solicitar un servicio</h2>
         <p>
           Complete sus datos para coordinar una visita. Los campos marcados
           como obligatorios deben ser válidos para enviar la solicitud.
         </p>
 
-        <form action="#" method="post">
+        <form id="solicitud-form">
           <p>
             <label for="nombre">Nombre y apellido:</label>
             <input
@@ -162,6 +161,93 @@
             <button type="reset">Limpiar formulario</button>
           </p>
         </form>
+        <p id="solicitud-mensaje" class="mensaje" role="status" aria-live="polite"></p>
+        <p class="nota">
+          Para la demostración, se aceptan hasta tres solicitudes pendientes
+          por fecha. Los registros se mantienen en esta página mientras esté abierta.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Seguimiento de solicitudes</h2>
+        <p>
+          Las filas iniciales son datos ficticios para la demostración. Al enviar
+          el formulario, la nueva solicitud aparecerá aquí.
+        </p>
+
+        <form id="filtro-form" class="controles-filtro">
+          <p>
+            <label for="buscar-solicitud">Buscar por texto:</label>
+            <input
+              type="search"
+              id="buscar-solicitud"
+              name="busqueda"
+              placeholder="Cliente, servicio o dirección"
+            />
+          </p>
+          <p>
+            <label for="filtrar-estado">Filtrar por estado:</label>
+            <select id="filtrar-estado" name="estado">
+              <option value="">Todos los estados</option>
+              <option value="Pendiente">Pendiente</option>
+              <option value="Confirmada">Confirmada</option>
+              <option value="Realizada">Realizada</option>
+            </select>
+          </p>
+          <p>
+            <label for="orden-solicitudes">Ordenar por:</label>
+            <select id="orden-solicitudes" name="orden">
+              <option value="fecha-asc">Fecha: más próxima</option>
+              <option value="fecha-desc">Fecha: más lejana</option>
+              <option value="cliente-asc">Cliente: A a Z</option>
+              <option value="cliente-desc">Cliente: Z a A</option>
+            </select>
+          </p>
+          <p>
+            <button type="submit">Aplicar búsqueda y orden</button>
+            <button type="reset">Limpiar filtros</button>
+          </p>
+        </form>
+
+        <dl class="resumen" aria-live="polite">
+          <div><dt>Total de solicitudes</dt><dd id="total-solicitudes">0</dd></div>
+          <div><dt>Pendientes</dt><dd id="pendientes-solicitudes">0</dd></div>
+          <div><dt>Realizadas</dt><dd id="realizadas-solicitudes">0</dd></div>
+        </dl>
+
+        <div class="tabla-contenedor">
+          <table id="tabla-solicitudes">
+            <caption>Registro de solicitudes de servicio</caption>
+            <thead>
+              <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Cliente</th>
+                <th scope="col">Servicio</th>
+                <th scope="col">Dirección</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-date="2026-11-12" data-client="Ana Benítez">
+                <td>SIH-001</td><td>2026-11-12</td><td>Ana Benítez</td><td>Limpieza del hogar</td><td>Villa Elisa</td><td class="estado">Pendiente</td><td><button type="button" data-action="cambiar-estado">Cambiar estado</button></td>
+              </tr>
+              <tr data-date="2026-11-13" data-client="Carlos Duarte">
+                <td>SIH-002</td><td>2026-11-13</td><td>Carlos Duarte</td><td>Jardinería</td><td>San Lorenzo</td><td class="estado">Confirmada</td><td><button type="button" data-action="cambiar-estado">Cambiar estado</button></td>
+              </tr>
+              <tr data-date="2026-11-14" data-client="Marta Galeano">
+                <td>SIH-003</td><td>2026-11-14</td><td>Marta Galeano</td><td>Pequeñas reparaciones</td><td>Villa Elisa</td><td class="estado">Pendiente</td><td><button type="button" data-action="cambiar-estado">Cambiar estado</button></td>
+              </tr>
+              <tr data-date="2026-11-15" data-client="Diego López">
+                <td>SIH-004</td><td>2026-11-15</td><td>Diego López</td><td>Limpieza del hogar</td><td>Ñemby</td><td class="estado">Realizada</td><td><button type="button" data-action="cambiar-estado">Cambiar estado</button></td>
+              </tr>
+              <tr data-date="2026-11-16" data-client="Rosa Martínez">
+                <td>SIH-005</td><td>2026-11-16</td><td>Rosa Martínez</td><td>Jardinería</td><td>Villa Elisa</td><td class="estado">Pendiente</td><td><button type="button" data-action="cambiar-estado">Cambiar estado</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
     </main>
 

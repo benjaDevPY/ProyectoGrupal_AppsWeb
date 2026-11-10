@@ -1,6 +1,8 @@
 # Proyecto Web – Guía de trabajo en equipo con Git
 
-Sitio web estático (HTML + imágenes). No requiere instalar nada más que Git.
+Sitio web de Servicios Integrales Horizonte (HTML, CSS, JavaScript e imágenes).
+Para los requisitos de la entrega final y cómo probar las funciones, consulta
+[README.txt](README.txt).
 
 ## Estructura
 
@@ -10,10 +12,14 @@ Sitio web estático (HTML + imágenes). No requiere instalar nada más que Git.
 ├── servicios.html
 ├── tarifas.html
 ├── contacto.html
+├── gestion.html
+├── estilos.css
+├── script.js
 └── imagenes/
 ```
 
 Para verlo: abre `index.html` en el navegador (o usa la extensión _Live Server_ de VS Code).
+Las operaciones JavaScript son demostrativas; no se envían datos a un servidor.
 
 ## 1. Configuración inicial (solo una vez)
 

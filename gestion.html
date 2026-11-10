@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIH - Agenda y zonas</title>
+    <link rel="stylesheet" href="estilos.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="hero">
+      <h1>Servicios Integrales Horizonte</h1>
+      <p>Agenda de visitas y cobertura de atención.</p>
+    </header>
+
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a href="tarifas.html">Tarifas</a></li>
+        <li><a href="gestion.html" aria-current="page">Agenda y zonas</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section class="panel">
+        <h2>Agendar una visita técnica</h2>
+        <p>
+          Complete los datos para agregar una visita a la agenda de demostración.
+          No se permiten dos visitas en la misma zona, fecha y horario.
+        </p>
+        <form id="agenda-form">
+          <div class="grupo-formularios">
+            <p>
+              <label for="agenda-cliente">Nombre del cliente:</label>
+              <input id="agenda-cliente" name="cliente" type="text" minlength="3" maxlength="80" autocomplete="name" required />
+            </p>
+            <p>
+              <label for="agenda-telefono">Teléfono:</label>
+              <input id="agenda-telefono" name="telefono" type="tel" minlength="8" maxlength="20" autocomplete="tel" required />
+            </p>
+            <p>
+              <label for="agenda-fecha">Fecha:</label>
+              <input id="agenda-fecha" name="fecha" type="date" required />
+            </p>
+            <p>
+              <label for="agenda-hora">Horario:</label>
+              <input id="agenda-hora" name="hora" type="time" min="08:00" max="18:00" required />
+            </p>
+            <p>
+              <label for="agenda-zona">Zona:</label>
+              <select id="agenda-zona" name="zona" required>
+                <option value="">Seleccione una zona</option>
+                <option>Villa Elisa</option>
+                <option>San Lorenzo</option>
+                <option>Ñemby</option>
+                <option>Lambaré</option>
+                <option>Fernando de la Mora</option>
+              </select>
+            </p>
+            <p>
+              <label for="agenda-servicio">Servicio a revisar:</label>
+              <select id="agenda-servicio" name="servicio" required>
+                <option value="">Seleccione un servicio</option>
+                <option>Limpieza del hogar</option>
+                <option>Jardinería</option>
+                <option>Pequeñas reparaciones</option>
+              </select>
+            </p>
+          </div>
+          <p>
+            <button type="submit">Agendar visita</button>
+            <button type="reset">Limpiar formulario</button>
+          </p>
+        </form>
+        <p id="agenda-mensaje" class="mensaje" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Agenda de visitas</h2>
+        <div class="tabla-contenedor">
+          <table id="tabla-agenda">
+            <caption>Visitas técnicas programadas para la demostración</caption>
+            <thead>
+              <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Hora</th>
+                <th scope="col">Cliente</th>
+                <th scope="col">Zona</th>
+                <th scope="col">Servicio</th>
+                <th scope="col">Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-date="2026-11-12" data-time="09:00" data-zone="Villa Elisa"><td>VIS-001</td><td>2026-11-12</td><td>09:00</td><td>Paula Ríos</td><td>Villa Elisa</td><td>Limpieza del hogar</td><td>Programada</td></tr>
+              <tr data-date="2026-11-12" data-time="11:00" data-zone="San Lorenzo"><td>VIS-002</td><td>2026-11-12</td><td>11:00</td><td>Hugo Vera</td><td>San Lorenzo</td><td>Jardinería</td><td>Programada</td></tr>
+              <tr data-date="2026-11-13" data-time="10:00" data-zone="Ñemby"><td>VIS-003</td><td>2026-11-13</td><td>10:00</td><td>Elena Franco</td><td>Ñemby</td><td>Pequeñas reparaciones</td><td>Programada</td></tr>
+              <tr data-date="2026-11-14" data-time="14:00" data-zone="Lambaré"><td>VIS-004</td><td>2026-11-14</td><td>14:00</td><td>Mario Acosta</td><td>Lambaré</td><td>Limpieza del hogar</td><td>Programada</td></tr>
+              <tr data-date="2026-11-15" data-time="08:30" data-zone="Fernando de la Mora"><td>VIS-005</td><td>2026-11-15</td><td>08:30</td><td>Lucía Gómez</td><td>Fernando de la Mora</td><td>Jardinería</td><td>Programada</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Zonas de cobertura</h2>
+        <div class="tabla-contenedor">
+          <table>
+            <caption>Áreas atendidas y condiciones de coordinación</caption>
+            <thead>
+              <tr>
+                <th scope="col">Zona</th>
+                <th scope="col">Disponibilidad</th>
+                <th scope="col">Coordinación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Villa Elisa</th><td>Atención regular</td><td>Agenda habitual</td></tr>
+              <tr><th scope="row">San Lorenzo</th><td>Atención regular</td><td>Confirmar dirección</td></tr>
+              <tr><th scope="row">Ñemby</th><td>Atención regular</td><td>Agenda habitual</td></tr>
+              <tr><th scope="row">Lambaré</th><td>Con coordinación previa</td><td>Consultar disponibilidad</td></tr>
+              <tr><th scope="row">Fernando de la Mora</th><td>Con coordinación previa</td><td>Consultar disponibilidad</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Servicios Integrales Horizonte.</p>
+      <p>Villa Elisa, Paraguay.</p>
+    </footer>
+  </body>
+</html>

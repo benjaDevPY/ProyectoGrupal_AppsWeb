@@ -4,9 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SIH - Inicio</title>
+    <link rel="stylesheet" href="estilos.css" />
   </head>
   <body id="inicio">
-    <header>
+    <header class="hero">
       <h1>Servicios Integrales Horizonte</h1>
       <p>Soluciones confiables para el cuidado de su hogar.</p>
     </header>
@@ -17,12 +18,13 @@
         <li><a href="nosotros.html">Nosotros</a></li>
         <li><a href="servicios.html">Servicios</a></li>
         <li><a href="tarifas.html">Tarifas</a></li>
+        <li><a href="gestion.html">Agenda y zonas</a></li>
         <li><a href="contacto.html">Contacto</a></li>
       </ul>
     </nav>
 
     <main>
-      <section>
+      <section class="panel bienvenida">
         <h2>Bienvenidos</h2>
 
         <img src="imagenes/servicio-domicilio.jpg" alt="Servicio a domicilio" />
@@ -38,37 +40,39 @@
         </p>
       </section>
 
-      <section id="servicios-destacados">
+      <section id="servicios-destacados" class="panel">
         <h2>Servicios destacados</h2>
 
-        <article>
-          <h3>Limpieza del hogar</h3>
-          <p>
-            Ayudamos a mantener limpios y ordenados los diferentes espacios de
-            la vivienda.
-          </p>
-        </article>
+        <div class="destacados">
+          <article class="tarjeta">
+            <h3>Limpieza del hogar</h3>
+            <p>
+              Ayudamos a mantener limpios y ordenados los diferentes espacios
+              de la vivienda.
+            </p>
+          </article>
 
-        <article>
-          <h3>Jardinería</h3>
-          <p>
-            Realizamos tareas básicas de cuidado, limpieza y mantenimiento de
-            jardines.
-          </p>
-        </article>
+          <article class="tarjeta">
+            <h3>Jardinería</h3>
+            <p>
+              Realizamos tareas básicas de cuidado, limpieza y mantenimiento
+              de jardines.
+            </p>
+          </article>
 
-        <article>
-          <h3>Pequeñas reparaciones</h3>
-          <p>
-            Atendemos reparaciones sencillas y tareas de mantenimiento dentro
-            del hogar.
-          </p>
-        </article>
+          <article class="tarjeta">
+            <h3>Pequeñas reparaciones</h3>
+            <p>
+              Atendemos reparaciones sencillas y tareas de mantenimiento dentro
+              del hogar.
+            </p>
+          </article>
+        </div>
 
         <p><a href="#inicio">Volver al inicio</a></p>
       </section>
 
-      <aside>
+      <aside class="panel">
         <h2>Información importante</h2>
         <p>
           Los servicios deben solicitarse con anticipación para verificar la

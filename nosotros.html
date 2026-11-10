@@ -4,9 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SIH - Nosotros</title>
+    <link rel="stylesheet" href="estilos.css" />
   </head>
   <body>
-    <header>
+    <header class="hero">
       <h1>Servicios Integrales Horizonte</h1>
       <p>Conocé más sobre nuestra empresa.</p>
     </header>
@@ -17,12 +18,13 @@
         <li><a href="nosotros.html">Nosotros</a></li>
         <li><a href="servicios.html">Servicios</a></li>
         <li><a href="tarifas.html">Tarifas</a></li>
+        <li><a href="gestion.html">Agenda y zonas</a></li>
         <li><a href="contacto.html">Contacto</a></li>
       </ul>
     </nav>
 
     <main>
-      <section>
+      <section class="panel">
         <h2>Quiénes somos</h2>
 
         <img src="imagenes/equipo-trabajo.jpg" alt="Equipo de trabajo" />
@@ -33,7 +35,7 @@
         </p>
       </section>
 
-      <section>
+      <section class="panel">
         <h2>Nuestro propósito</h2>
 
         <p>
@@ -43,12 +45,34 @@
 
         <h3>Nuestros valores</h3>
 
-        <ul>
+        <ul class="lista-valores">
           <li>Responsabilidad.</li>
           <li>Respeto.</li>
           <li>Puntualidad.</li>
           <li>Buena atención.</li>
         </ul>
+      </section>
+
+      <section class="panel">
+        <h2>Valores en la atención</h2>
+        <div class="tabla-contenedor">
+          <table>
+            <caption>Compromisos que orientan cada servicio</caption>
+            <thead>
+              <tr>
+                <th scope="col">Valor</th>
+                <th scope="col">Cómo lo aplicamos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Responsabilidad</th><td>Cumplimos las tareas acordadas y cuidamos cada espacio.</td></tr>
+              <tr><th scope="row">Respeto</th><td>Tratamos a cada familia y sus pertenencias con consideración.</td></tr>
+              <tr><th scope="row">Puntualidad</th><td>Coordinamos horarios y avisamos ante cualquier imprevisto.</td></tr>
+              <tr><th scope="row">Buena atención</th><td>Escuchamos las necesidades y explicamos el alcance del servicio.</td></tr>
+              <tr><th scope="row">Transparencia</th><td>Informamos previamente el trabajo y sus costos estimados.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
     </main>
 
