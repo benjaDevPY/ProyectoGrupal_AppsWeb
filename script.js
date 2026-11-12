@@ -1,219 +1,352 @@
-"use strict";
-
-function mostrarMensaje(elemento, texto, esError = false) {
-  if (!elemento) {
+// Función auxiliar para mostrar un mensaje en pantalla (éxito o error)
+function mostrarMensaje(elementoMensaje, texto, esError) {
+  if (!elementoMensaje) {
     return;
   }
-  elemento.textContent = texto;
-  elemento.dataset.error = String(esError);
+  elementoMensaje.textContent = texto;
+
+  // Si esError es true, activamos data-error="true" para que el CSS lo pinte en rojo
+  if (esError) {
+    elementoMensaje.setAttribute("data-error", "true");
+  } else {
+    elementoMensaje.setAttribute("data-error", "false");
+  }
 }
 
-function fechaLocalISO() {
-  const fecha = new Date();
-  fecha.setMinutes(fecha.getMinutes() - fecha.getTimezoneOffset());
-  return fecha.toISOString().slice(0, 10);
-}
-
-function inicializarSolicitudes() {
-  const formulario = document.querySelector("#solicitud-form");
-  const tabla = document.querySelector("#tabla-solicitudes");
-  if (!formulario || !tabla) {
+/* ============================================================================
+PARTE 1: PAGINA DE CONTACTO (contacto.html)
+Incluye las 5 operaciones: Agregar, Buscar/Filtrar, Ordenar, Actualizar y Resumen
+============================================================================*/
+function iniciarPaginaContacto() {
+  const formularioSolicitud = document.getElementById("solicitud-form");
+  const tablaSolicitudes = document.getElementById("tabla-solicitudes");
+  // Si no estamos en contacto.html, salimos de la función sin hacer nada
+  if (!formularioSolicitud || !tablaSolicitudes) {
     return;
   }
+  // Referencias a los elementos del HTML que vamos a utilizar
+  const cuerpoTabla = tablaSolicitudes.querySelector("tbody");
+  const parrafoMensaje = document.getElementById("solicitud-mensaje");
+  const formularioFiltro = document.getElementById("filtro-form");
+  const inputBuscar = document.getElementById("buscar-solicitud");
+  const selectEstado = document.getElementById("filtrar-estado");
+  const selectOrden = document.getElementById("orden-solicitudes");
+  // Contador para el codigo de la siguiente solicitud (empieza en 6 porque ya hay 5 filas)
+  let proximoNumero = cuerpoTabla.querySelectorAll("tr").length + 1;
 
-  const cuerpo = tabla.tBodies[0];
-  const mensaje = document.querySelector("#solicitud-mensaje");
-  const filtro = document.querySelector("#filtro-form");
-  const campoBusqueda = document.querySelector("#buscar-solicitud");
-  const campoEstado = document.querySelector("#filtrar-estado");
-  const campoOrden = document.querySelector("#orden-solicitudes");
-  const fecha = formulario.elements.namedItem("fecha");
-  let secuencia = cuerpo.rows.length + 1;
-  fecha.min = fechaLocalISO();
-
+  /*--------------------------------------------------------------------------
+  OPERACION 5: Calcular el resumen (Total, Pendientes y Realizadas)
+  --------------------------------------------------------------------------*/
   function actualizarResumen() {
-    const filas = Array.from(cuerpo.rows);
-    document.querySelector("#total-solicitudes").textContent = String(filas.length);
-    document.querySelector("#pendientes-solicitudes").textContent = String(
-      filas.filter((fila) => fila.querySelector(".estado").textContent === "Pendiente").length,
-    );
-    document.querySelector("#realizadas-solicitudes").textContent = String(
-      filas.filter((fila) => fila.querySelector(".estado").textContent === "Realizada").length,
-    );
+    const filas = cuerpoTabla.querySelectorAll("tr");
+    let total = filas.length;
+    let pendientes = 0;
+    let realizadas = 0;
+    // Recorremos cada fila de la tabla con un ciclo for
+    for (let i = 0; i < filas.length; i++) {
+      const celdaEstado = filas[i].querySelector(".estado");
+      const textoEstado = celdaEstado.textContent;
+
+      if (textoEstado === "Pendiente") {
+        pendientes = pendientes + 1;
+      } else if (textoEstado === "Realizada") {
+        realizadas = realizadas + 1;
+      }
+    }
+    // Mostramos los resultados en los contadores del HTML
+    document.getElementById("total-solicitudes").textContent = total;
+    document.getElementById("pendientes-solicitudes").textContent = pendientes;
+    document.getElementById("realizadas-solicitudes").textContent = realizadas;
   }
 
-  function aplicarVista() {
-    const texto = campoBusqueda.value.trim().toLocaleLowerCase("es");
-    const estado = campoEstado.value;
-    const filas = Array.from(cuerpo.rows);
-    for (const fila of filas) {
-      const coincideTexto = fila.textContent.toLocaleLowerCase("es").includes(texto);
-      const coincideEstado = !estado || fila.querySelector(".estado").textContent === estado;
-      fila.hidden = !(coincideTexto && coincideEstado);
+  /*--------------------------------------------------------------------------
+  OPERACIONES 2 y 3: Buscar / Filtrar y Ordenar registros
+  --------------------------------------------------------------------------*/
+  function filtrarYOrdenarTabla() {
+    const textoBuscado = inputBuscar.value.trim().toLowerCase();
+    const estadoElegido = selectEstado.value;
+    const criterioOrden = selectOrden.value;
+    // Convertimos las filas de la tabla en un arreglo para poder recorrerlas y ordenarlas
+    const filas = Array.from(cuerpoTabla.querySelectorAll("tr"));
+
+    // FILTRADO: mostramos u ocultamos cada fila según si coincide con la búsqueda de texto o estado
+    for (let i = 0; i < filas.length; i++) {
+      const fila = filas[i];
+      const contenidoFila = fila.textContent.toLowerCase();
+      const estadoFila = fila.querySelector(".estado").textContent;
+
+      const coincideTexto = contenidoFila.includes(textoBuscado);
+      const coincideEstado =
+        estadoElegido === "" || estadoFila === estadoElegido;
+
+      if (coincideTexto && coincideEstado) {
+        //si ambos se devolvieron como TRUE
+        fila.hidden = false; // Se muestra la fila
+      } else {
+        fila.hidden = true; // Se oculta la fila
+      }
     }
 
-    const comparadores = {
-      "fecha-asc": (a, b) => a.dataset.date.localeCompare(b.dataset.date),
-      "fecha-desc": (a, b) => b.dataset.date.localeCompare(a.dataset.date),
-      "cliente-asc": (a, b) => a.dataset.client.localeCompare(b.dataset.client, "es"),
-      "cliente-desc": (a, b) => b.dataset.client.localeCompare(a.dataset.client, "es"),
-    };
-    filas.sort(comparadores[campoOrden.value] || comparadores["fecha-asc"]);
-    for (const fila of filas) {
-      cuerpo.append(fila);
+    // ORDENAMIENTO: ordenamos el arreglo de filas según la opción elegida
+    filas.sort(function (filaA, filaB) {
+      const fechaA = filaA.getAttribute("data-date");
+      const fechaB = filaB.getAttribute("data-date");
+      const clienteA = filaA.getAttribute("data-client");
+      const clienteB = filaB.getAttribute("data-client");
+
+      if (criterioOrden === "fecha-asc") {
+        return fechaA.localeCompare(fechaB);
+      } else if (criterioOrden === "fecha-desc") {
+        return fechaB.localeCompare(fechaA);
+      } else if (criterioOrden === "cliente-asc") {
+        return clienteA.localeCompare(clienteB);
+      } else if (criterioOrden === "cliente-desc") {
+        return clienteB.localeCompare(clienteA);
+      }
+      return 0;
+    });
+    // Volvemos a insertar las filas en el tbody en el nuevo orden
+    for (let i = 0; i < filas.length; i++) {
+      cuerpoTabla.appendChild(filas[i]);
     }
   }
 
-  function crearCelda(fila, texto, clase) {
-    const celda = document.createElement("td");
-    celda.textContent = texto;
-    if (clase) {
-      celda.className = clase;
-    }
-    fila.append(celda);
-  }
-
-  formulario.addEventListener("submit", (evento) => {
-    evento.preventDefault();
-    if (!formulario.reportValidity()) {
-      return;
-    }
-
-    const datos = new FormData(formulario);
-    const fechaSolicitada = String(datos.get("fecha"));
-    const pendientesEnFecha = Array.from(cuerpo.rows).filter(
-      (fila) =>
-        fila.dataset.date === fechaSolicitada &&
-        fila.querySelector(".estado").textContent === "Pendiente",
-    ).length;
-    if (pendientesEnFecha >= 3) {
+  /*--------------------------------------------------------------------------
+  OPERACION 4: Actualizar un registro (Cambiar el estado de una fila)
+  --------------------------------------------------------------------------*/
+  function prepararBotonEstado(boton, fila) {
+    boton.addEventListener("click", function () {
+      const celdaEstado = fila.querySelector(".estado");
+      const estadoActual = celdaEstado.textContent;
+      // Pasamos al siguiente estado usando un if / else if sencillo
+      if (estadoActual === "Pendiente") {
+        celdaEstado.textContent = "Confirmada";
+      } else if (estadoActual === "Confirmada") {
+        celdaEstado.textContent = "Realizada";
+      } else {
+        celdaEstado.textContent = "Pendiente";
+      }
+      // Recalculamos el resumen y actualizamos la vista por si hay un filtro activo
+      actualizarResumen();
+      filtrarYOrdenarTabla();
       mostrarMensaje(
-        mensaje,
+        parrafoMensaje,
+        "Estado actualizado y resumen recalculado.",
+        false,
+      );
+    });
+  }
+
+  // Activamos los botones "Cambiar estado" de las 5 filas iniciales del HTML
+  const filasIniciales = cuerpoTabla.querySelectorAll("tr");
+  for (let i = 0; i < filasIniciales.length; i++) {
+    const boton = filasIniciales[i].querySelector("button");
+    if (boton) {
+      prepararBotonEstado(boton, filasIniciales[i]);
+    }
+  }
+
+  /*--------------------------------------------------------------------------
+  REGLA PROPIA: Agregar un nuevo registro desde el formulario
+  --------------------------------------------------------------------------*/
+  formularioSolicitud.addEventListener("submit", function (evento) {
+    // Se evita que la pagina se recargue al enviar el formulario
+    evento.preventDefault();
+    // Leemos los valores ingresados por el usuario en cada campo
+    const nombre = document.getElementById("nombre").value.trim();
+    const direccion = document.getElementById("direccion").value.trim();
+    const fecha = document.getElementById("fecha").value;
+    const selectServicio = document.getElementById("servicio");
+    const nombreServicio =
+      selectServicio.options[selectServicio.selectedIndex].text;
+
+    // REGLA PROPIA DEL PROYECTO:
+    // Contamos cuantas solicitudes "Pendiente" existen ya para esa misma fecha
+    const filasActuales = cuerpoTabla.querySelectorAll("tr");
+    let pendientesEnEsaFecha = 0;
+
+    for (let i = 0; i < filasActuales.length; i++) {
+      const fechaFila = filasActuales[i].getAttribute("data-date");
+      const estadoFila = filasActuales[i].querySelector(".estado").textContent;
+
+      if (fechaFila === fecha && estadoFila === "Pendiente") {
+        pendientesEnEsaFecha = pendientesEnEsaFecha + 1;
+      }
+    }
+
+    // Si ya hay 3 solicitudes pendientes en esa fecha, mostramos error y no guardamos
+    if (pendientesEnEsaFecha >= 3) {
+      mostrarMensaje(
+        parrafoMensaje,
         "No se puede registrar: ya hay tres solicitudes pendientes para esa fecha. Elija otro día.",
         true,
       );
       return;
     }
 
-    const nombre = String(datos.get("nombre")).trim();
-    const servicio = formulario.elements.namedItem("servicio");
-    const fila = document.createElement("tr");
-    fila.dataset.date = fechaSolicitada;
-    fila.dataset.client = nombre;
-    crearCelda(fila, `SIH-${String(secuencia++).padStart(3, "0")}`);
-    crearCelda(fila, fechaSolicitada);
-    crearCelda(fila, nombre);
-    crearCelda(fila, servicio.selectedOptions[0].textContent);
-    crearCelda(fila, String(datos.get("direccion")).trim());
-    crearCelda(fila, "Pendiente", "estado");
-    const celdaAccion = document.createElement("td");
-    const boton = document.createElement("button");
-    boton.type = "button";
-    boton.dataset.action = "cambiar-estado";
-    boton.textContent = "Cambiar estado";
-    celdaAccion.append(boton);
-    fila.append(celdaAccion);
-    cuerpo.append(fila);
+    // Generamos el código correlativo (por ejemplo: SIH-006)
+    const codigo = "SIH-00" + proximoNumero;
+    proximoNumero = proximoNumero + 1;
 
-    formulario.reset();
-    fecha.min = fechaLocalISO();
-    mostrarMensaje(mensaje, "Solicitud agregada al registro de esta demostración.");
+    // Creamos la nueva fila <tr> y sus atributos para poder ordenarla después
+    const nuevaFila = document.createElement("tr");
+    nuevaFila.setAttribute("data-date", fecha);
+    nuevaFila.setAttribute("data-client", nombre);
+
+    // Creamos las celdas <td> una por una de forma clara
+    const tdCodigo = document.createElement("td");
+    tdCodigo.textContent = codigo;
+
+    const tdFecha = document.createElement("td");
+    tdFecha.textContent = fecha;
+
+    const tdCliente = document.createElement("td");
+    tdCliente.textContent = nombre;
+
+    const tdServicio = document.createElement("td");
+    tdServicio.textContent = nombreServicio;
+
+    const tdDireccion = document.createElement("td");
+    tdDireccion.textContent = direccion;
+
+    const tdEstado = document.createElement("td");
+    tdEstado.textContent = "Pendiente";
+    tdEstado.className = "estado";
+
+    const tdAccion = document.createElement("td");
+    const nuevoBoton = document.createElement("button");
+    nuevoBoton.type = "button";
+    nuevoBoton.textContent = "Cambiar estado";
+    prepararBotonEstado(nuevoBoton, nuevaFila);
+    tdAccion.appendChild(nuevoBoton);
+
+    // Agregamos todas las celdas a la fila y la fila al cuerpo de la tabla
+    nuevaFila.appendChild(tdCodigo);
+    nuevaFila.appendChild(tdFecha);
+    nuevaFila.appendChild(tdCliente);
+    nuevaFila.appendChild(tdServicio);
+    nuevaFila.appendChild(tdDireccion);
+    nuevaFila.appendChild(tdEstado);
+    nuevaFila.appendChild(tdAccion);
+    cuerpoTabla.appendChild(nuevaFila);
+
+    // Limpiamos el formulario y actualizamos el resumen y la tabla
+    formularioSolicitud.reset();
     actualizarResumen();
-    aplicarVista();
+    filtrarYOrdenarTabla();
+    mostrarMensaje(
+      parrafoMensaje,
+      "Solicitud agregada al registro de esta demostración.",
+      false,
+    );
   });
 
-  cuerpo.addEventListener("click", (evento) => {
-    const boton = evento.target.closest("button[data-action='cambiar-estado']");
-    if (!boton) {
-      return;
-    }
-    const estado = boton.closest("tr").querySelector(".estado");
-    const siguienteEstado = {
-      Pendiente: "Confirmada",
-      Confirmada: "Realizada",
-      Realizada: "Pendiente",
-    };
-    estado.textContent = siguienteEstado[estado.textContent];
-    actualizarResumen();
-    aplicarVista();
-    mostrarMensaje(mensaje, "Estado actualizado y resumen recalculado.");
-  });
-
-  filtro.addEventListener("submit", (evento) => {
+  /*--------------------------------------------------------------------------
+  EVENTOS DEL FORMULARIO DE BÚSQUEDA Y FILTRO
+  --------------------------------------------------------------------------*/
+  formularioFiltro.addEventListener("submit", function (evento) {
     evento.preventDefault();
-    aplicarVista();
+    filtrarYOrdenarTabla();
   });
-  filtro.addEventListener("reset", () => {
-    window.setTimeout(aplicarVista, 0);
+
+  formularioFiltro.addEventListener("reset", function () {
+    // Se limpian manualmente los 3 controles y restauramos la tabla completa
+    inputBuscar.value = "";
+    selectEstado.value = "";
+    selectOrden.value = "fecha-asc";
+    filtrarYOrdenarTabla();
   });
-  campoBusqueda.addEventListener("input", aplicarVista);
-  campoEstado.addEventListener("change", aplicarVista);
+
+  inputBuscar.addEventListener("input", filtrarYOrdenarTabla);
+  selectEstado.addEventListener("change", filtrarYOrdenarTabla);
+  selectOrden.addEventListener("change", filtrarYOrdenarTabla);
+
+  // Calculamos el resumen inicial al cargar la página
   actualizarResumen();
-  aplicarVista();
+  filtrarYOrdenarTabla();
 }
 
-function inicializarAgenda() {
-  const formulario = document.querySelector("#agenda-form");
-  const tabla = document.querySelector("#tabla-agenda");
-  if (!formulario || !tabla) {
+/*============================================================================
+PARTE 2: PÁGINA DE AGENDA Y ZONAS (gestion.html)
+Permite agendar una visita técnica verificando que el turno no esté ocupado
+============================================================================*/
+function iniciarPaginaAgenda() {
+  const formularioAgenda = document.getElementById("agenda-form");
+  const tablaAgenda = document.getElementById("tabla-agenda");
+  // Si no estamos en gestion.html, salimos de la función
+  if (!formularioAgenda || !tablaAgenda) {
     return;
   }
 
-  const cuerpo = tabla.tBodies[0];
-  const mensaje = document.querySelector("#agenda-mensaje");
-  const fecha = formulario.elements.namedItem("fecha");
-  let secuencia = cuerpo.rows.length + 1;
-  fecha.min = fechaLocalISO();
+  const cuerpoAgenda = tablaAgenda.querySelector("tbody");
+  const parrafoMensaje = document.getElementById("agenda-mensaje");
+  let proximoNumero = cuerpoAgenda.querySelectorAll("tr").length + 1;
 
-  formulario.addEventListener("submit", (evento) => {
+  formularioAgenda.addEventListener("submit", function (evento) {
     evento.preventDefault();
-    if (!formulario.reportValidity()) {
-      return;
+    // Leemos los datos ingresados en el formulario de agenda
+    const cliente = document.getElementById("agenda-cliente").value.trim();
+    const fecha = document.getElementById("agenda-fecha").value;
+    const hora = document.getElementById("agenda-hora").value;
+    const zona = document.getElementById("agenda-zona").value;
+    const servicio = document.getElementById("agenda-servicio").value;
+    // REGLA PROPIA DEL PROYECTO:
+    // Verificamos con un ciclo for si ya existe una visita en la misma fecha, hora y zona
+    const filasAgenda = cuerpoAgenda.querySelectorAll("tr");
+    let horarioOcupado = false;
+
+    for (let i = 0; i < filasAgenda.length; i++) {
+      const fechaFila = filasAgenda[i].getAttribute("data-date");
+      const horaFila = filasAgenda[i].getAttribute("data-time");
+      const zonaFila = filasAgenda[i].getAttribute("data-zone");
+
+      if (fechaFila === fecha && horaFila === hora && zonaFila === zona) {
+        horarioOcupado = true;
+      }
     }
 
-    const datos = new FormData(formulario);
-    const fechaVisita = String(datos.get("fecha"));
-    const horaVisita = String(datos.get("hora"));
-    const zonaVisita = String(datos.get("zona"));
-    const horarioOcupado = Array.from(cuerpo.rows).some(
-      (fila) =>
-        fila.dataset.date === fechaVisita &&
-        fila.dataset.time === horaVisita &&
-        fila.dataset.zone === zonaVisita,
-    );
+    // Si el turno ya está ocupado, mostramos el mensaje de error y cortamos con return
     if (horarioOcupado) {
       mostrarMensaje(
-        mensaje,
+        parrafoMensaje,
         "Ese horario ya está ocupado en la zona elegida. Seleccione otra fecha u hora.",
         true,
       );
       return;
     }
 
-    const fila = document.createElement("tr");
-    fila.dataset.date = fechaVisita;
-    fila.dataset.time = horaVisita;
-    fila.dataset.zone = zonaVisita;
-    const valores = [
-      `VIS-${String(secuencia++).padStart(3, "0")}`,
-      fechaVisita,
-      horaVisita,
-      String(datos.get("cliente")).trim(),
-      zonaVisita,
-      String(datos.get("servicio")),
+    // Si está libre, creamos la nueva fila con el código VIS-00X
+    const codigo = "VIS-00" + proximoNumero;
+    proximoNumero = proximoNumero + 1;
+
+    const nuevaFila = document.createElement("tr");
+    nuevaFila.setAttribute("data-date", fecha);
+    nuevaFila.setAttribute("data-time", hora);
+    nuevaFila.setAttribute("data-zone", zona);
+
+    // Arreglo con los 7 datos que van en las columnas de la tabla
+    const datosColumnas = [
+      codigo,
+      fecha,
+      hora,
+      cliente,
+      zona,
+      servicio,
       "Programada",
     ];
-    for (const valor of valores) {
+
+    for (let i = 0; i < datosColumnas.length; i++) {
       const celda = document.createElement("td");
-      celda.textContent = valor;
-      fila.append(celda);
+      celda.textContent = datosColumnas[i];
+      nuevaFila.appendChild(celda);
     }
-    cuerpo.append(fila);
-    formulario.reset();
-    fecha.min = fechaLocalISO();
-    mostrarMensaje(mensaje, "Visita agregada a la agenda.");
+
+    cuerpoAgenda.appendChild(nuevaFila);
+    formularioAgenda.reset();
+    mostrarMensaje(parrafoMensaje, "Visita agregada a la agenda.", false);
   });
 }
 
-inicializarSolicitudes();
-inicializarAgenda();
+// Se ejecutan las funciones principales al cargar el script
+iniciarPaginaContacto();
+iniciarPaginaAgenda();
