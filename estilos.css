@@ -31,6 +31,11 @@ body {
   background-repeat: no-repeat;
 }
 
+.hero p {
+  max-width: none;
+  margin: 0;
+}
+
 h1,
 h2,
 h3 {
