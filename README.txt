@@ -26,16 +26,14 @@ PROYECTO: Servicios Integrales Horizonte (SIH)
 
 - José Cuevas:
   Desarrollo de la página Servicios (servicios.html), cuadro de Tarifas
-  (tarifas.html) y maquetación de estilos en CSS (estilos.css).
+  (tarifas.html), maquetación de estilos y diseño responsivo en CSS (estilos.css).
 
 - Alessandro Carnevale:
   Desarrollo de la página Contacto (contacto.html), formulario de solicitud de
   servicios y sección de seguimiento de solicitudes.
 
 - Benjamín Rojas:
-  Desarrollo de la página Agenda y zonas (gestion.html), diseño responsivo en
-  CSS (estilos.css) y programación de operaciones e interactividad en JavaScript
-  (script.js).
+  Desarrollo de la página Agenda y zonas (gestion.html) y programación de operaciones e interactividad en JavaScript (script.js).
 
 
 3. UBICACIÓN DE TABLAS Y FORMULARIOS
@@ -138,5 +136,5 @@ Casos de prueba para reglas de negocio (rechazo con mensaje en pantalla):
 5. ENLACE AL VIDEO DE PRESENTACIÓN GRUPAL
 --------------------------------------------------------------------------------
 Enlace al video (con acceso habilitado para la docente):
-[ PEGAR AQUÍ EL ENLACE AL VIDEO ]
+[https://youtu.be/6QHKZ0TM7jI]
 ================================================================================
