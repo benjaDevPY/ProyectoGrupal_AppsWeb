@@ -1,99 +1,142 @@
-PROYECTO: Servicios Integrales Horizonte
+================================================================================
+PROYECTO: Servicios Integrales Horizonte (SIH)
+================================================================================
 
-INTEGRANTES Y APORTES
-- Lucas Aguilera: presentacion del sitio y paginas Inicio y Nosotros.
-- Jose Cuevas: pagina Servicios y cuadro de tarifas.
-- Alessandro Carnevale: pagina Contacto y seguimiento de solicitudes.
-- Benjamin Rojas: agenda de visitas, zonas de cobertura y estilos del sitio.
+1. CÓMO ABRIR EL PROYECTO
+--------------------------------------------------------------------------------
+1. Descomprima la carpeta completa del proyecto asegurándose de conservar en el
+   mismo directorio los archivos HTML, la hoja de estilos (estilos.css), el
+   archivo de lógica (script.js) y la carpeta de recursos (imagenes/).
+2. Abra el archivo "index.html" directamente en cualquier navegador web moderno
+   (Chrome, Edge, Firefox, Safari) o ejecútelo mediante la extensión
+   "Live Server" desde Visual Studio Code.
+3. No se requiere servidor backend, base de datos ni instalación de
+   dependencias adicionales.
+4. Nota sobre los datos: los registros iniciales son ficticios con fines
+   demostrativos. Los datos agregados o modificados mediante los formularios y
+   botones se mantienen en memoria mientras la página permanezca abierta y se
+   restablecen al recargar el navegador.
 
-GUIA BREVE PARA PRESENTAR (APROX. 6 MINUTOS)
-Lucas Aguilera (1 min 30 s): "Hola, somos el grupo de Servicios Integrales
-Horizonte. Nuestro sitio presenta servicios para el hogar, como limpieza,
-jardineria y pequenas reparaciones. En Inicio damos la bienvenida y mostramos
-los servicios principales. En Nosotros contamos el proposito de la empresa y
-los valores con los que queremos atender a nuestros clientes."
 
-Jose Cuevas (1 min 30 s): "En la pagina Servicios explicamos que trabajos
-ofrecemos y como pedirlos. En Tarifas mostramos precios de referencia, el
-tiempo aproximado de cada trabajo y su disponibilidad. Los valores pueden
-cambiar segun el tamano y las necesidades de cada domicilio."
+2. INTEGRANTES Y APORTES
+--------------------------------------------------------------------------------
+- Lucas Aguilera:
+  Presentación general del sitio y desarrollo de las páginas Inicio (index.html)
+  y Nosotros (nosotros.html).
 
-Alessandro Carnevale (1 min 30 s): "En Contacto se encuentran los datos y
-horarios de atencion, ademas del formulario para pedir un servicio. Al
-completarlo, la solicitud aparece en la tabla. Tambien podemos buscarla,
-filtrar por estado, ordenar los registros y cambiar el estado de una solicitud.
-Los contadores se actualizan cuando agregamos o modificamos un registro."
+- José Cuevas:
+  Desarrollo de la página Servicios (servicios.html), cuadro de Tarifas
+  (tarifas.html) y maquetación de estilos en CSS (estilos.css).
 
-Benjamin Rojas (1 min 30 s): "En Agenda y zonas podemos programar visitas y
-consultar las localidades atendidas. El sistema avisa si el horario y la zona
-ya estan ocupados. El sitio tambien se adapta a pantallas pequenas para que
-sea mas comodo de recorrer desde un celular. Con esto terminamos el recorrido
-por nuestra pagina. Gracias."
+- Alessandro Carnevale:
+  Desarrollo de la página Contacto (contacto.html), formulario de solicitud de
+  servicios y sección de seguimiento de solicitudes.
 
-Para una exposicion de 5 a 8 minutos, cada integrante puede hablar entre 1 y
-1 minuto y 45 segundos, mostrar su pagina y hacer una prueba breve. La guia
-completa dura aproximadamente 6 minutos. La consigna escrita sugiere un video
-de 8 a 10 minutos; si se debe respetar ese tiempo, amplien la demostracion y
-agreguen los casos de prueba indicados abajo.
+- Benjamín Rojas:
+  Desarrollo de la página Agenda y zonas (gestion.html), diseño responsivo en
+  CSS (estilos.css) y programación de operaciones e interactividad en JavaScript
+  (script.js).
 
-COMO ABRIR EL PROYECTO
-1. Descomprima la carpeta completa, incluidos estilos.css, script.js e imagenes/.
-2. Abra index.html en un navegador moderno o ejecute el proyecto con Live Server
-   desde Visual Studio Code.
-3. No se necesita servidor, cuenta ni instalacion de dependencias. Los registros
-   agregados por los formularios son datos de demostracion y permanecen en la
-   pagina abierta; no se envian a un servidor.
 
-PAGINAS Y TABLAS
-- index.html: presentacion y enlaces a los servicios.
-- nosotros.html: tabla "Valores en la atencion" (5 registros).
-- servicios.html: tabla "Catalogo de tareas" (5 registros).
-- tarifas.html: tabla de tarifas (6 registros).
-- contacto.html: tabla de solicitudes (5 registros ficticios iniciales; admite
-  registros durante la demostracion).
-- gestion.html: tabla de agenda (5 registros iniciales; admite visitas nuevas)
-  y tabla de zonas de cobertura (5 registros).
+3. UBICACIÓN DE TABLAS Y FORMULARIOS
+--------------------------------------------------------------------------------
+TABLAS DEL SITIO (6 tablas en total):
+1. nosotros.html -> Sección "Valores en la atención"
+   Tabla: "Compromisos que orientan cada servicio" (5 registros estáticos).
+2. servicios.html -> Sección "Catálogo de tareas"
+   Tabla: "Servicios, alcance y duración orientativa" (5 registros estáticos).
+3. tarifas.html -> Sección "Tarifario general de servicios"
+   Tabla: "Lista de servicios domiciliarios, tiempos estimados de trabajo,
+   tarifas referenciales y estado de disponibilidad" (6 registros agrupados por
+   categoría y pie de tabla con tarifa promedio).
+4. contacto.html -> Sección "Seguimiento de solicitudes" (#tabla-solicitudes)
+   Tabla: "Registro de solicitudes de servicio" (5 registros iniciales; tabla
+   dinámica conectada a las operaciones de agregar, buscar/filtrar, ordenar,
+   cambiar estado y cálculo de resumen).
+5. gestion.html -> Sección "Agenda de visitas" (#tabla-agenda)
+   Tabla: "Visitas técnicas programadas para la demostración" (5 registros
+   iniciales; tabla dinámica que recibe nuevas visitas desde el formulario).
+6. gestion.html -> Sección "Zonas de cobertura"
+   Tabla: "Áreas atendidas y condiciones de coordinación" (5 registros
+   estáticos).
 
-FORMULARIOS
-- contacto.html, "Solicitar un servicio": datos del cliente y del servicio;
-  agrega una solicitud a la tabla de seguimiento.
-- contacto.html, "Seguimiento de solicitudes": permite buscar, filtrar por
-  estado y ordenar los registros; incluye limpieza de los criterios.
-- gestion.html, "Agendar una visita tecnica": seis campos de datos; agrega la
-  visita a la tabla de agenda.
+FORMULARIOS DEL SITIO (3 formularios en total):
+1. contacto.html -> Formulario "Solicitar un servicio" (#solicitud-form):
+   Contiene 8 campos con validaciones HTML5 (Nombre y apellido, Correo
+   electrónico, Teléfono, Dirección del servicio, Servicio solicitado, Cantidad
+   de ambientes o áreas, Fecha preferida y Detalles opcionales) y botones
+   "Enviar solicitud" y "Limpiar formulario".
+2. contacto.html -> Formulario de control en "Seguimiento de solicitudes"
+   (#filtro-form):
+   Contiene el campo de búsqueda por texto (#buscar-solicitud), selector de
+   filtro por estado (#filtrar-estado), selector de criterio de ordenamiento
+   (#orden-solicitudes) y botones "Aplicar búsqueda y orden" y "Limpiar filtros".
+3. gestion.html -> Formulario "Agendar una visita técnica" (#agenda-form):
+   Contiene 6 campos obligatorios (Nombre del cliente, Teléfono, Fecha, Horario
+   entre 08:00 y 18:00, Zona y Servicio a revisar) y botones "Agendar visita" y
+   "Limpiar formulario".
 
-COMO PROBAR LAS OPERACIONES
-1. Agregar registro: en contacto.html complete y envie "Solicitar un servicio";
-   la nueva fila aparece en "Seguimiento de solicitudes". En gestion.html
-   complete y envie "Agendar una visita tecnica" para agregar una visita.
-2. Buscar/filtrar: en contacto.html escriba parte de un nombre, servicio o
-   direccion, o seleccione un estado. Use "Limpiar filtros" para ver todas las
-   filas nuevamente.
-3. Ordenar: en contacto.html seleccione un criterio de fecha o cliente y
-   presione "Aplicar busqueda y orden".
-4. Actualizar: en una fila de solicitudes presione "Cambiar estado". El estado
-   avanza entre Pendiente, Confirmada y Realizada.
-5. Calcular resumen: observe los contadores Total, Pendientes y Realizadas en
-   contacto.html; cambian al agregar una solicitud o actualizar su estado.
 
-REGLAS Y CASOS DE PRUEBA
-- Las solicitudes no aceptan fechas anteriores al dia actual y se limitan a
-  tres solicitudes pendientes en una misma fecha. Para probar el rechazo,
-  registre tres solicitudes pendientes para una fecha y vuelva a intentarlo
-  con esa fecha; el formulario muestra un mensaje en pantalla.
-- La agenda no permite dos visitas en la misma zona, fecha y hora. Intente
-  agendar dos veces el mismo horario y zona para comprobar el mensaje visible.
-- Los datos iniciales son ficticios. Los cambios hechos en los formularios
-  viven solo durante la demostracion y no se conservan al cerrar/recargar.
+4. CÓMO PROBAR CADA OPERACIÓN Y REGLAS DE VALIDACIÓN
+--------------------------------------------------------------------------------
+Operación 1: Agregar registros
+- En "contacto.html" (sección "Solicitar un servicio"): complete todos los
+  campos obligatorios y presione "Enviar solicitud". Se agregará una nueva fila
+  al final de la tabla "Seguimiento de solicitudes" con código correlativo
+  (SIH-006, SIH-007, etc.) y estado inicial "Pendiente".
+- En "gestion.html" (sección "Agendar una visita técnica"): complete los 6
+  campos y presione "Agendar visita". Se agregará una nueva fila en la tabla
+  "Agenda de visitas" con código correlativo (VIS-006, VIS-007, etc.) y estado
+  "Programada".
 
-ESTILOS
-estilos.css se vincula a todas las paginas e incluye paleta y tipografia,
-selectores requeridos, estado hover y foco visible, tablas y formularios
-estilizados, Flexbox/Grid y adaptacion a pantallas angostas.
+Operación 2: Buscar y filtrar registros
+- En "contacto.html" (sección "Seguimiento de solicitudes"):
+  * Búsqueda por texto: escriba en el campo "Buscar por texto" el nombre de un
+    cliente (ej. "Ana"), un servicio (ej. "Jardinería") o una localidad (ej.
+    "Villa Elisa"). La tabla ocultará las filas que no coincidan.
+  * Filtro por estado: seleccione una opción en "Filtrar por estado"
+    ("Pendiente", "Confirmada" o "Realizada"). Pueden combinarse búsqueda y
+    estado simultáneamente.
+  * Para volver a mostrar todos los registros, presione el botón
+    "Limpiar filtros".
 
-VIDEO GRUPAL
-PENDIENTE: agregar el enlace al video de 8 a 10 minutos y habilitar el acceso
-para la docente. El video debe mostrar las seis tablas, los formularios, las
-cinco operaciones, un caso rechazado y la adaptacion a pantalla angosta. La
-distribucion anterior sirve como guion breve; amplien las demostraciones si
-la docente solicita cumplir los 8 a 10 minutos sugeridos.
+Operación 3: Ordenar registros
+- En "contacto.html" (sección "Seguimiento de solicitudes"): seleccione un
+  criterio en el desplegable "Ordenar por":
+  * "Fecha: más próxima" (ascendente) o "Fecha: más lejana" (descendente).
+  * "Cliente: A a Z" (alfabético ascendente) o "Cliente: Z a A" (descendente).
+  El orden se aplica inmediatamente o al presionar "Aplicar búsqueda y orden".
+
+Operación 4: Actualizar estado de un registro
+- En "contacto.html", dentro de la columna "Acción" de cualquier fila de la
+  tabla de solicitudes, presione el botón "Cambiar estado".
+- Cada clic avanza el estado de la fila de forma cíclica:
+  Pendiente -> Confirmada -> Realizada -> Pendiente.
+- Si hay un filtro por estado activo, la vista y los contadores se actualizan
+  automáticamente tras el cambio.
+
+Operación 5: Calcular resumen dinámico
+- En "contacto.html", justo encima de la tabla de solicitudes, observe los tres
+  indicadores de resumen: "Total de solicitudes", "Pendientes" y "Realizadas".
+- Compruebe cómo los números se recalculan automáticamente al agregar una nueva
+  solicitud o al presionar "Cambiar estado" en cualquier fila existente.
+
+Casos de prueba para reglas de negocio (rechazo con mensaje en pantalla):
+- Regla 1 (Máximo 3 solicitudes pendientes por fecha en contacto.html):
+  Intente registrar más de 3 solicitudes con estado "Pendiente" para una misma
+  fecha. Al enviar la cuarta solicitud en esa fecha, el sistema rechazará el
+  registro y mostrará un mensaje de alerta en color rojo indicando que ya hay
+  tres solicitudes pendientes para ese día.
+- Regla 2 (Sin superposición de turnos en gestion.html):
+  En "Agendar una visita técnica", ingrese una combinación de Fecha, Hora y Zona
+  que ya exista en la tabla (por ejemplo: Fecha "2026-11-12", Horario "09:00",
+  Zona "Villa Elisa", o intente registrar dos veces seguidas el mismo turno).
+  El sistema impedirá el registro y mostrará un mensaje de error en rojo
+  indicando que ese horario ya está ocupado en la zona elegida.
+
+
+5. ENLACE AL VIDEO DE PRESENTACIÓN GRUPAL
+--------------------------------------------------------------------------------
+Enlace al video (con acceso habilitado para la docente):
+[ PEGAR AQUÍ EL ENLACE AL VIDEO ]
+================================================================================
